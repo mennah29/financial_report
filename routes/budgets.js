@@ -15,8 +15,8 @@ router.get('/', async (req, res) => {
             LEFT JOIN transactions t ON b.category = t.category 
                                      AND t.user_id = b.user_id 
                                      AND t.type = 'expense'
-                                     AND strftime('%m', t.date) = strftime('%m', 'now')
-                                     AND strftime('%Y', t.date) = strftime('%Y', 'now')
+                                     AND MONTH(t.date) = MONTH(CURRENT_DATE())
+                                     AND YEAR(t.date) = YEAR(CURRENT_DATE())
             WHERE b.user_id = ?
             GROUP BY b.id, b.category, b.monthly_limit
         `;

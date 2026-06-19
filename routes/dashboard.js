@@ -35,12 +35,12 @@ router.get('/stats', async (req, res) => {
         // Monthly Income/Expense for Bar Chart
         const [monthlyData] = await pool.query(`
             SELECT 
-                strftime('%Y-%m', date) as month,
+                DATE_FORMAT(date, '%Y-%m') as month,
                 SUM(CASE WHEN type='income' THEN amount ELSE 0 END) as income,
                 SUM(CASE WHEN type='expense' THEN amount ELSE 0 END) as expense
             FROM transactions
             WHERE user_id = ?
-            GROUP BY month
+            GROUP BY DATE_FORMAT(date, '%Y-%m')
             ORDER BY month ASC
             LIMIT 6
         `, [userId]);

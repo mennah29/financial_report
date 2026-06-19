@@ -16,8 +16,8 @@ router.get('/', async (req, res) => {
                 SUM(CASE WHEN type='expense' THEN amount ELSE 0 END) as totalExpense
             FROM transactions 
             WHERE user_id = ? 
-            AND strftime('%m', date) = strftime('%m', 'now')
-            AND strftime('%Y', date) = strftime('%Y', 'now')
+            AND MONTH(date) = MONTH(CURRENT_DATE())
+            AND YEAR(date) = YEAR(CURRENT_DATE())
         `, [userId]);
 
         // Highest spent category this month
@@ -25,8 +25,8 @@ router.get('/', async (req, res) => {
             SELECT category, SUM(amount) as total
             FROM transactions
             WHERE user_id = ? AND type = 'expense'
-            AND strftime('%m', date) = strftime('%m', 'now')
-            AND strftime('%Y', date) = strftime('%Y', 'now')
+            AND MONTH(date) = MONTH(CURRENT_DATE())
+            AND YEAR(date) = YEAR(CURRENT_DATE())
             GROUP BY category
             ORDER BY total DESC
             LIMIT 1

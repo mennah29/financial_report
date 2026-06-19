@@ -1,0 +1,186 @@
+:root {
+    /* Light Mode Variables */
+    --bg-color: #f4f7f6;
+    --text-color: #333333;
+    --sidebar-bg: #ffffff;
+    --sidebar-text: #555555;
+    --card-bg: #ffffff;
+    --primary-color: #4a90e2; /* Blue */
+    --success-color: #2ecc71; /* Green */
+    --danger-color: #e74c3c; /* Red */
+    --border-color: #e0e0e0;
+    --hover-bg: #f0f0f0;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Variables */
+    --bg-color: #1a1a1d;
+    --text-color: #e0e0e0;
+    --sidebar-bg: #2c2c34;
+    --sidebar-text: #b0b0b0;
+    --card-bg: #2c2c34;
+    --primary-color: #3a80d2;
+    --success-color: #27ae60;
+    --danger-color: #c0392b;
+    --border-color: #444444;
+    --hover-bg: #3a3a44;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    padding-top: 20px;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.sidebar .brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.sidebar a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: var(--sidebar-text);
+    display: block;
+    transition: 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: var(--hover-bg);
+    color: var(--primary-color);
+    border-right: 4px solid var(--primary-color);
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Cards */
+.custom-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.stat-title {
+    font-size: 0.9rem;
+    color: var(--sidebar-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.text-success { color: var(--success-color) !important; }
+.text-danger { color: var(--danger-color) !important; }
+.text-primary { color: var(--primary-color) !important; }
+.btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+.btn-success { background-color: var(--success-color); border-color: var(--success-color); }
+
+/* Tables */
+.table {
+    color: var(--text-color);
+}
+.table thead th {
+    border-bottom: 2px solid var(--border-color);
+    color: var(--sidebar-text);
+}
+.table td {
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+/* Forms */
+.form-control, .form-select {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+}
+
+/* Auth Pages */
+.auth-wrapper {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px;
+    }
+    .sidebar.show {
+        left: 0;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .mobile-toggle {
+        display: block !important;
+    }
+}
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 15px;
+}

@@ -1,0 +1,4 @@
+# Environment files may contain private secrets.
+.env
+.env.*
+!.env.example

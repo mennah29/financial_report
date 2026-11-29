@@ -5,6 +5,11 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (!sessionSecret) {
+    throw new Error('SESSION_SECRET must be set before the server can start.');
+}
 
 // Middleware
 app.use(cors());
@@ -13,7 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Session config
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'secret',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: { secure: false, maxAge: 1000 * 60 * 60 * 24 } // 1 day
@@ -47,6 +52,7 @@ app.use((req, res, next) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
